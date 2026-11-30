@@ -61,7 +61,7 @@ showdown.subParser('makehtml.metadata', function (text, options, globals) {
     content = showdown.helper.restoreDollarsAndTremas(showdown.helper.escapeHTMLEntities(content))
       .replace(/\n {4}/g, ' ');
 
-    content.replace(/^([\S ]+): +([\s\S]+?)$/gm, function (wm, key, value) {
+    content.replace(/^([\S ]+?): +([\s\S]+?)$/gm, function (wm, key, value) {
       globals.metadata.parsed[key] = value;
       return '';
     });

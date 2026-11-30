@@ -89,5 +89,10 @@ describe('showdown.Converter', function () {
       expect(converter.getMetadata(true)).toBe(expectedRaw);
       expect(converter.getMetadataFormat()).toBe(expectedFormat);
     });
+
+    it('should preserve colons in metadata values', function () {
+      converter.makeHtml('---\ntitle: This Title: Returns Undefined\n---\n');
+      expect(converter.getMetadata()).toEqual({title: 'This Title: Returns Undefined'});
+    });
   });
 });

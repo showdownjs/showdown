@@ -18,7 +18,7 @@ showdown.subParser('makeMarkdown.paragraph', function (node, options, globals) {
     let children = node.childNodes,
         childrenLength = children.length;
     for (let i = 0; i < childrenLength; ++i) {
-      text += showdown.subParser('makeMarkdown.node')(children[i], options, globals);
+      text += showdown.subParser('makeMarkdown.node')(children[i], options, globals, true);
     }
   }
   // some text normalization

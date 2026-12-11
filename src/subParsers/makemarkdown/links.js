@@ -20,7 +20,7 @@ showdown.subParser('makeMarkdown.links', function (node, options, globals) {
     let children = node.childNodes,
         childrenLength = children.length;
     for (let i = 0; i < childrenLength; ++i) {
-      innerTxt += showdown.subParser('makeMarkdown.node')(children[i], options, globals);
+      innerTxt += showdown.subParser('makeMarkdown.node')(children[i], options, globals, true);
     }
   }
   let href  = node.hasAttribute('href') ? node.getAttribute('href') : '',

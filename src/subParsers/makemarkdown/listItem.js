@@ -28,7 +28,10 @@ showdown.subParser('makeMarkdown.listItem', function (node, options, globals) {
           listItemTxt !== '' && !/\n$/.test(listItemTxt)) {
         listItemTxt += '\n';
       }
-      listItemTxt += showdown.subParser('makeMarkdown.node')(child, options, globals);
+      // a list item mixes block and inline children: only block children may add the
+      // blank-line separator, otherwise raw inline HTML (<span>, <sup>, ...) splits the item
+      let spansOnly = !(child.nodeType === 1 && /^(?:h[1-6]|p|blockquote|hr|ol|ul|pre|precode|table|div|section|article|aside|header|footer|nav|main|figure|figcaption|details|summary|address|hgroup|form|fieldset|dl|dt|dd)$/i.test(child.tagName));
+      listItemTxt += showdown.subParser('makeMarkdown.node')(child, options, globals, spansOnly);
     }
     // if it's only one liner, we need to add a newline at the end
     if (!/\n$/.test(listItemTxt)) {

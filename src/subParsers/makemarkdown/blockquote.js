@@ -20,7 +20,9 @@ showdown.subParser('makeMarkdown.blockquote', function (node, options, globals) 
     const children = node.childNodes,
         childrenLength = children.length;
     for (let i = 0; i < childrenLength; ++i) {
-      text += showdown.subParser('makeMarkdown.node')(children[i], options, globals);
+      // same mixed-content rule as list items: inline children get no block separator
+      let spansOnly = !(children[i].nodeType === 1 && /^(?:h[1-6]|p|blockquote|hr|ol|ul|pre|precode|table|div|section|article|aside|header|footer|nav|main|figure|figcaption|details|summary|address|hgroup|form|fieldset|dl|dt|dd)$/i.test(children[i].tagName));
+      text += showdown.subParser('makeMarkdown.node')(children[i], options, globals, spansOnly);
     }
   }
   text = text.trim();

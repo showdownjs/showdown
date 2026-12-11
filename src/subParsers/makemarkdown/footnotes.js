@@ -81,7 +81,9 @@ showdown.subParser('makeMarkdown.footnotes', function (node, options, globals) {
       // render the cleaned body
       let body = '';
       for (let c = 0; c < li.childNodes.length; ++c) {
-        body += showdown.subParser('makeMarkdown.node')(li.childNodes[c], options, globals);
+        // same mixed-content rule as list items: inline children get no block separator
+        let spansOnly = !(li.childNodes[c].nodeType === 1 && /^(?:h[1-6]|p|blockquote|hr|ol|ul|pre|precode|table|div|section|article|aside|header|footer|nav|main|figure|figcaption|details|summary|address|hgroup|form|fieldset|dl|dt|dd)$/i.test(li.childNodes[c].tagName));
+        body += showdown.subParser('makeMarkdown.node')(li.childNodes[c], options, globals, spansOnly);
       }
       body = body
         .replace(/[ \t]+$/gm, '') // trailing space left by a removed backref

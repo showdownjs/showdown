@@ -20,7 +20,7 @@ showdown.subParser('makeMarkdown.header', function (node, options, globals, head
     let children = node.childNodes,
         childrenLength = children.length;
     for (let i = 0; i < childrenLength; ++i) {
-      text += showdown.subParser('makeMarkdown.node')(children[i], options, globals);
+      text += showdown.subParser('makeMarkdown.node')(children[i], options, globals, true);
     }
   }
 

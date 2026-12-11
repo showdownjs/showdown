@@ -44,7 +44,7 @@ showdown.subParser('makeMarkdown.node', function (node, options, globals, spansO
 
       // HTML comment
       if (node.nodeType === 8) {
-        return '<!--' + node.data + '-->\n\n';
+        return '<!--' + node.data + '-->' + (spansOnly ? '' : '\n\n');
       }
 
       // process only node elements

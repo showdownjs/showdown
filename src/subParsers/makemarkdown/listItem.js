@@ -1,6 +1,6 @@
 /**
  * @file      makemarkdown/listItem.js
- * @summary   Renders a single `<li>` back to a Markdown list item, indenting nested lists onto their own lines.
+ * @summary   Renders a single `<li>` back to a Markdown list item, separating and indenting its block children.
  * @author    Estêvão Soares dos Santos (Tivie) <https://github.com/tivie>
  * @copyright 2018-2026 ShowdownJS
  * @license   MIT
@@ -16,30 +16,38 @@ showdown.subParser('makeMarkdown.listItem', function (node, options, globals) {
   let text = (function () {
     let listItemTxt = '';
 
+    // The converter replaces <pre><code> with a <precode> placeholder before this walk.
+    const blockTags = [
+      'p', 'blockquote', 'pre', 'precode', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr', 'table', 'ul', 'ol',
+      'address', 'article', 'aside', 'details', 'dialog', 'div', 'dl', 'fieldset', 'figcaption', 'figure',
+      'footer', 'form', 'header', 'hgroup', 'main', 'menu', 'nav', 'section', 'summary'
+    ];
+
     let children = node.childNodes,
         childrenLenght = children.length;
 
     for (let i = 0; i < childrenLenght; ++i) {
       let child = children[i];
-      // A nested list must begin on its own line, otherwise the indentation step below
-      // glues it to the preceding inline text (e.g. `a<ul>…` would render as `- a- b`
-      // instead of `- a` followed by an indented `- b`).
-      if (child.nodeType === 1 && /^[ou]l$/i.test(child.tagName) &&
-          listItemTxt !== '' && !/\n$/.test(listItemTxt)) {
-        listItemTxt += '\n';
+      if (child.nodeType === 1 && blockTags.indexOf(child.tagName.toLowerCase()) !== -1) {
+        // Ignore source whitespace before a block, preserving breaks already emitted by the parser.
+        listItemTxt = listItemTxt.replace(/[^\S\n]+$/, '');
+        if (listItemTxt !== '' && !/\n$/.test(listItemTxt)) {
+          // A tight sublist needs only a line break. Other blocks need a blank line.
+          listItemTxt += /^[ou]l$/i.test(child.tagName) ? '\n' : '\n\n';
+        }
       }
       listItemTxt += showdown.subParser('makeMarkdown.node')(child, options, globals);
     }
-    // if it's only one liner, we need to add a newline at the end
-    if (!/\n$/.test(listItemTxt)) {
-      listItemTxt += '\n';
-    } else {
-      // it's multiparagraph, so we need to indent
+    // Indent continuation lines even when the last child is inline text.
+    if (/\n/.test(listItemTxt)) {
       listItemTxt = listItemTxt
         .split('\n')
         .join('\n    ')
         .replace(/^ {4}$/gm, '')
         .replace(/\n\n+/g, '\n\n');
+    }
+    if (!/\n$/.test(listItemTxt)) {
+      listItemTxt += '\n';
     }
 
     return listItemTxt;

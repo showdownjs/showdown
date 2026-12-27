@@ -1,6 +1,6 @@
 /**
  * @file      makemarkdown/codeSpan.js
- * @summary   Renders a `<code>` inline element back to a backtick code span.
+ * @summary   Renders inline `<code>` as a backtick span or preserves HTML with nested elements.
  * @author    Estêvão Soares dos Santos (Tivie) <https://github.com/tivie>
  * @copyright 2018-2026 ShowdownJS
  * @license   MIT
@@ -25,6 +25,9 @@ showdown.subParser('makeMarkdown.codeSpan', function (node, options, globals) {
   let result;
   if (captureEvent.output && captureEvent.output !== '') {
     result = captureEvent.output;
+  } else if (node.childElementCount > 0 && captureEvent.matches.text === code) {
+    // Backticks would display nested markup as literal text. Keep listener overrides intact.
+    result = input;
   } else {
     code = captureEvent.matches.text;
     // pick a backtick fence longer than the longest run of backticks inside the content

@@ -27,6 +27,12 @@ showdown.subParser('makeMarkdown.listItem', function (node, options, globals) {
       if (child.nodeType === 1 && /^[ou]l$/i.test(child.tagName) &&
           listItemTxt !== '' && !/\n$/.test(listItemTxt)) {
         listItemTxt += '\n';
+      } else if (child.nodeType === 1 &&
+          /^(?:p|pre|precode|blockquote|h[1-6]|hr|table)$/i.test(child.tagName) &&
+          listItemTxt !== '' && !/\n\n$/.test(listItemTxt)) {
+        // A block element after inline text starts a new paragraph inside the item;
+        // a blank line is required so the indentation step does not glue the text together.
+        listItemTxt += /\n$/.test(listItemTxt) ? '\n' : '\n\n';
       }
       listItemTxt += showdown.subParser('makeMarkdown.node')(child, options, globals);
     }

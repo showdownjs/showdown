@@ -1406,8 +1406,9 @@ bbb
 ## Metadata (option: `metadata`)
 
 With `metadata: true`, a document MAY begin with a **metadata block**:
-a front-matter section delimited either by `---` lines or by `«««` and
-`»»»` lines.  The opening delimiter may be followed by a format tag
+a front-matter section delimited by `---` lines, by `«««` and `»»»` lines,
+or by `+++` lines.  For the first two forms the opening delimiter may
+be followed by a format tag
 (e.g. `--- yaml`).  The block must be the very first thing in the
 document.
 
@@ -1416,6 +1417,11 @@ parsed and exposed on the converter via `converter.getMetadata()`, and
 consumed by
 [completeHTMLDocument](#completehtmldocument-option-completehtmldocument);
 the raw text is available via `getMetadata(true)`.
+
+A pair of `+++` lines indicates TOML front matter. The first subsequent
+`+++` line ends the block. This form sets `getMetadataFormat()` to `toml`
+and uses simple top-level `key = value` fields in place of `key: value`.
+Tables and arrays remain available in the raw text.
 
 ```````````````````````````````` example options:metadata
 ---

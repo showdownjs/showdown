@@ -140,7 +140,7 @@ function getDefaultOpts (simple) {
     },
     metadata: {
       defaultValue: false,
-      describe: 'Enable support for document metadata (defined at the top of the document between `«««` and `»»»` or between `---` and `---`).',
+      describe: 'Enable support for document metadata (defined at the top of the document between `«««` and `»»»`, two `---` lines or two `+++` lines for TOML).',
       type: 'boolean'
     },
     splitAdjacentBlockquotes: {

@@ -581,7 +581,7 @@ Underscores allow you to specify the words that should be emphasized. However, i
 
 ### metadata
 
-Enable support for document metadata (front-matter). You can define metadata at the top of a document between `««« »»»` or `--- ---` symbols.
+Enable support for document metadata (front-matter). You can define metadata at the top of a document between `««« »»»`, `--- ---` or `+++ +++` delimiters.
 
 * type: `boolean`
 * default value: `false`
@@ -615,6 +615,23 @@ Enable support for document metadata (front-matter). You can define metadata at 
         ref_variable: 'referenced value'
     }
     ```
+
+Hugo-style TOML front matter uses a line containing only `+++` at each end.
+Showdown exposes single-line, top-level fields with bare keys as strings.
+These include literal strings, basic strings with JSON-compatible escapes,
+booleans, numbers and dates such as `2026-01-05`. A `#` inside quotes is part
+of the value. As with other metadata, values are HTML-escaped for use in
+the document head.
+
+```js
+const conv = new showdown.Converter({metadata: true});
+conv.makeHtml('+++\ntitle = "Post #1"\ndraft = false\n+++\nHello'); // '<p>Hello</p>'
+conv.getMetadataFormat(); // 'toml'
+conv.getMetadata();       // {title: 'Post #1', draft: 'false'}
+```
+
+For arrays, tables, multiline strings or typed values, pass the full block from
+`conv.getMetadata(true)` to a TOML parser. Showdown does not validate TOML.
 
 ### moreStyling
 

@@ -339,7 +339,7 @@ var defaultOptions = showdown.getDefaultOptions();
    including `<html>`, `<head>` and `<body>` tags' instead of an HTML fragment. (since v.1.8.5)
 
  * **metadata**: (boolean) [default false] Enable support for document metadata (defined at the top of the document
-   between `«««` and `»»»` or between `---` and `---`).  (since v.1.8.5)
+   between `«««` and `»»»`, two `---` lines or two `+++` lines for TOML).  (since v.1.8.5)
    
    ```js
    var conv = new showdown.Converter({metadata: true});

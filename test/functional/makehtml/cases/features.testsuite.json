@@ -42,6 +42,17 @@
     }
   },
   {
+    "name": "toml-front-matter",
+    "markdown": "+++\ntitle = \"Tea & <coffee>\"\nlang = 'en'\nauthor = \"A \\\"name\\\"\"\n+++\n\nPost\n",
+    "html": "<!DOCTYPE HTML>\n<html lang=\"en\">\n<head>\n<title>Tea &amp; &lt;coffee&gt;</title>\n<meta charset=\"utf-8\">\n<meta name=\"lang\" content=\"en\">\n<meta name=\"author\" content=\"A &quot;name&quot;\">\n</head>\n<body>\n<p>Post</p>\n</body>\n</html>",
+    "section": "completeHTMLDocument",
+    "number": 104,
+    "options": {
+      "metadata": true,
+      "completeHTMLDocument": true
+    }
+  },
+  {
     "name": "disableForced4SpacesIndentedSublists",
     "markdown": "* foo\n  * bar\n\n---\n\n* baz\n  1. bazinga\n",
     "html": "<ul>\n  <li>foo<ul>\n    <li>bar</li></ul></li>\n</ul>\n<hr />\n<ul>\n  <li>baz<ol>\n    <li>bazinga</li></ol></li>\n</ul>\n",

@@ -48,7 +48,9 @@ function makeMarkdownWrapMarkerSubParser (name, marker) {
       result = captureEvent.output;
     } else {
       text = captureEvent.matches.text;
-      result = hasChildren ? marker + text + marker : '';
+      // Markdown delimiters must touch non-whitespace. Wrap only the span from the first
+      // to the last non-whitespace character, leaving whitespace-only content untouched.
+      result = hasChildren ? text.replace(/\S(?:[\s\S]*\S)?/, marker + '$&' + marker) : '';
     }
 
     return showdown.Event.dispatchEnd('makeMarkdown.' + name + '.onEnd', result, options, globals, {_node: node}).output;

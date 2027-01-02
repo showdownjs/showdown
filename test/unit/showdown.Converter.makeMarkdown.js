@@ -9,6 +9,19 @@ describe('showdown.Converter', function () {
   'use strict';
 
 
+  describe('makeMarkdown() escapes literal HTML-like text', function () {
+    let converter = new showdown.Converter();
+
+    it('keeps ampersands and angle brackets literal when converting back to Markdown', function () {
+      expect(converter.makeMarkdown('<p>Write &amp;lt; to get a less-than sign.</p>')).toBe(
+        'Write \\&lt; to get a less-than sign.\n\n'
+      );
+      expect(converter.makeMarkdown('<p>Type &lt;br&gt; for a line break.</p>')).toBe(
+        'Type \\<br> for a line break.\n\n'
+      );
+    });
+  });
+
   describe('makeMarkdown() parses into an inert document', function () {
     let converter = new showdown.Converter();
 

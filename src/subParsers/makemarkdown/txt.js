@@ -1,6 +1,6 @@
 /**
  * @file      makemarkdown/txt.js
- * @summary   Renders a text node: collapses space runs, restores `¨NBSP;` sentinels, unescapes entities, and reverses `ellipsis`.
+ * @summary   Renders a text node: collapses space runs, restores `¨NBSP;` sentinels, escapes literal HTML, and reverses `ellipsis`.
  * @author    Estêvão Soares dos Santos (Tivie) <https://github.com/tivie>
  * @copyright 2018-2026 ShowdownJS
  * @license   MIT
@@ -23,8 +23,10 @@ showdown.subParser('makeMarkdown.txt', function (node, options, globals) {
     // replace the custom ¨NBSP; with a space
     txt = txt.replace(/¨NBSP;/g, ' ');
 
-    // ", <, > and & should replace escaped html entities
-    txt = showdown.helper.unescapeHTMLEntities(txt);
+    // The DOM has already decoded entities. Escape text that would otherwise be
+    // decoded as an entity or treated as an HTML tag when converted back to Markdown.
+    txt = txt.replace(/&(?=(?:#\d+|#x[0-9a-f]+|[a-z][a-z0-9]+);)/gi, '\\&');
+    txt = txt.replace(/<(?=\/?[a-z][a-z0-9-]*(?:\s|\/?>))/gi, '\\<');
 
     // reverse the `ellipsis` option: … -> ...  (only when the converter would have produced it)
     if (options.ellipsis) {
